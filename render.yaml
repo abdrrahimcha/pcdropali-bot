@@ -1,0 +1,33 @@
+# render.yaml — نشر بوت PCDropsAli على Render
+# ضعه في جذر المشروع مع pcdropali_bot.py و requirements.txt
+
+services:
+  - type: web
+    name: pcdropali-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python pcdropali_bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false          # أدخله يدوياً في لوحة Render
+      - key: AFFILIATE_ID
+        sync: false
+      - key: APP_KEY
+        sync: false
+      - key: APP_SECRET
+        sync: false
+      - key: ADMIN_IDS
+        sync: false          # اختياري: مثال "123456,789012"
+      - key: USE_WEBHOOK
+        value: "false"       # Long Polling (الأبسط على Render)
+      - key: COOLDOWN_SECONDS
+        value: "30"
+      - key: CACHE_SIZE
+        value: "200"
+      - key: CACHE_TTL
+        value: "3600"
+      - key: SEMAPHORE_MAX
+        value: "10"
+      - key: PORT
+        generateValue: false  # Render يُعيّنه تلقائياً
